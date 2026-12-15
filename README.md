@@ -95,7 +95,11 @@ python -m unittest discover -s tests -v
 python tests/process_smoke.py
 ```
 
-Fas 01 kräver fortfarande krypterad autentiserad transport, separata OS-identiteter, automatiserade heartbeats/återanslutning samt faktiska lokala runtimebryggor med tester på separata värdar.
+### Nästa pilot: automatiska heartbeats och lokal inferens
+
+Se [T2-004 — lokal testnod](docs/PHASE-01-LOCAL-NODE.md) för den nya opt-in-bryggan, startinstruktioner och verifieringsgränser. Den tidigare CLI:n ovan är kvar som manuell referens. Inkommande events triggar inte automatisk inferens eller exekvering.
+
+Fas 01 kräver fortfarande krypterad autentiserad transport, separata OS-identiteter, test med verklig lokal modell och verifiering på separata värdar.
 
 ## Forskningsunderlag och föreslagen arkitektur
 
