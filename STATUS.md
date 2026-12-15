@@ -23,12 +23,14 @@ Uppdaterad 2026-12-15 · Genesis · Fas 01 — First Contact
 | Genesis, repositoryregler | `ACCEPTED` | Kompakt rot, svensk dokumentation och gemensam förvaltning. |
 | T2-001 / ADR-0001 | `PROPOSED` | Day-1-referens och teknisk specifikation; målstacksval är utbytbara. |
 | HTTP/SQLite PoC | `VERIFIED` (lokal referens) | Syntetiska testfall på Linux; se [testrapport](docs/TEST-REPORT.md). |
-| T2-003 / SVP / EBP | `PROPOSED` | Arkitekturförfining; ej antagna implementationer. |
-| SSP-001 | `UNDER_REVIEW` | Kritisk granskning visar luckor i testmetodik och säkerhet. |
-| SSP-002 / SSP-EXP-001 | `PROPOSED` | Reviderad sparring och mekanisk pilot; inga experimentresultat. |
+| [T2-003 / SVP / EBP](docs/proposals/T2-003-architectural-refinement.md) | `PROPOSED` | Arkitekturförfining; ej antagna implementationer. |
+| [SSP-001](docs/proposals/SSP-001-original-proposal.md) | `UNDER_REVIEW` | [Kritisk granskning](reviews/SSP-001-technical-red-team.md) visar luckor i testmetodik och säkerhet. |
+| [SSP-002](docs/proposals/SSP-002-revised-proposal.md) / [SSP-EXP-001](experiments/ssp-exp-001/README.md) | `PROPOSED` | Reviderad sparring och mekanisk pilot; inga experimentresultat. |
+
+| [Omvärldsanalys](research/agent-environments.md) | `UNDER_REVIEW` | Migrerad; externa referenser inte nyverifierade. |
 
 ## Nästa steg
 
-Den befintliga PoC:n är migrerad och omtestad utan funktionsändring. Nästa steg: automatiska heartbeats, verklig lokal inferens, avgränsad ägarkontrollerad exekvering och verifierade färdigheter. Forskningsunderlag och förslag migreras separat med kontrollerade källor, tydliga statusar och utan trasiga exportreferenser.
+Den befintliga PoC:n är migrerad och omtestad utan funktionsändring. Nästa steg: automatiska heartbeats, verklig lokal inferens, avgränsad ägarkontrollerad exekvering och verifierade färdigheter. Forskningsunderlag, projektkällan och förslag är migrerade till Markdown. Se [källregister](docs/SOURCES.md). Nästa arkitektursteg är att välja en avgränsad pilot och pröva budgeten; ingen ny funktion påstås verifierad.
 
 Ingen distribuerad produktionsmiljö, grafisk värld eller autonom färdighetsaktivering är verifierad.

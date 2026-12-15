@@ -6,3 +6,9 @@
 - Bevarat T2-000 ordagrant från grundpaketet 2026-12-11.
 - Dokumenterat svensk språkstandard, statusklassificering och gemensam förvaltning av `main`.
 - Migrerat befintlig HTTP/SQLite-referens, JSON-scheman och tester utan ändring av källkod. Svenska tekniska förklaringar och ny verifiering i separat commit.
+
+### Dokumentationsmigrering (2026-12-15)
+
+- Bevarat ursprunglig GitHub-initialisering som historisk förälder till Genesis; verifierat att Genesis- och PoC-filträden matchar det lokala paketet.
+- Migrerat omvärldsanalysen, T2-003, SSP-001, projektets fullständiga red team-granskning, SSP-002 och SSP-EXP-001 som statusmärkta Markdown-dokument.
+- Infört källregister och navigering utan råa chattloggar, trasiga exportreferenser eller privata artefakter. Inga nya arkitekturbeslut, runtimefunktioner eller sparringresultat.

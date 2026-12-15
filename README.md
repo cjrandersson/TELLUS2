@@ -96,3 +96,13 @@ python tests/process_smoke.py
 ```
 
 Fas 01 kräver fortfarande krypterad autentiserad transport, separata OS-identiteter, automatiserade heartbeats/återanslutning samt faktiska lokala runtimebryggor med tester på separata värdar.
+
+## Forskningsunderlag och föreslagen arkitektur
+
+- [Källregister och migreringsproveniens](docs/SOURCES.md)
+- [Agentmiljöer och kollektivt lärande](research/agent-environments.md) — tidigare omvärldsanalys, under granskning.
+- [T2-003 — Arkitekturförfining](docs/proposals/T2-003-architectural-refinement.md) — delmilstolpar, SVP, EBP, observerbarhet; förslag.
+- [SSP-001 — Ursprungsförslag](docs/proposals/SSP-001-original-proposal.md) och [teknisk red team-granskning](reviews/SSP-001-technical-red-team.md).
+- [SSP-002 — Revidering](docs/proposals/SSP-002-revised-proposal.md) och [SSP-EXP-001](experiments/ssp-exp-001/README.md) — föreslagen lokal pilot, ej genomförd.
+
+Forskningsreferenserna och förslagen är arbetsmaterial, inte antagna implementationer. Se STATUS för aktuell verifieringsnivå.
