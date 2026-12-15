@@ -114,16 +114,20 @@ def infer(model, item, agent, port=11434):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--agent', required=True)
-    parser.add_argument('--model', required=True)
-    parser.add_argument('--backend', choices=['ollama', 'mistral'], default='ollama')
+    parser.add_argument('--model')
+    parser.add_argument('--backend', choices=['none', 'ollama', 'mistral'], default='ollama')
     parser.add_argument('--db')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--ollama-port', type=int, default=11434)
     args = parser.parse_args()
     if not is_id(args.agent):
         parser.error('invalid agent ID')
+    if args.backend == 'none' and args.model is not None:
+        parser.error('--backend none does not accept a model')
+    if args.backend != 'none' and not args.model:
+        parser.error('--model required for inference backends')
     try:
-        backend = (OllamaBackend(args.model, args.ollama_port, post_json) if args.backend == 'ollama' else
+        backend = None if args.backend == 'none' else (OllamaBackend(args.model, args.ollama_port, post_json) if args.backend == 'ollama' else
                    MistralBackend(args.model, os.environ.get('MISTRAL_API_KEY', '')))
     except ValueError as exc:
         parser.error(str(exc))
@@ -148,9 +152,13 @@ def main():
     worker = threading.Thread(target=presence.run, daemon=True)
     worker.start()
     try:
-        show({'runtime_profile': backend.profile, 'model': backend.model})
-        print('Commands: poll | fixture FIXTURE_ID | infer EVENT_UUID (LOCAL only) | quit.')
-        print('Fixtures: ' + ', '.join(FIXTURES))
+        show({'runtime_profile': backend.profile if backend else 'NO_INFERENCE',
+              'model': backend.model if backend else None})
+        if backend is None:
+            print('Commands: poll | quit. Inference is disabled.', flush=True)
+        else:
+            print('Commands: poll | fixture FIXTURE_ID | infer EVENT_UUID (LOCAL only) | quit.', flush=True)
+            print('Fixtures: ' + ', '.join(FIXTURES), flush=True)
         while not presence.fatal:
             command = input('node> ').strip().split()
             if not command:
@@ -162,6 +170,8 @@ def main():
                     inbox.poll()
                     show([e for e in inbox.history() if e['type'] == 'message.sent' and e['recipient'] == args.agent])
                 elif len(command) == 2 and command[0] == 'fixture':
+                    if backend is None:
+                        raise ValueError('inference is disabled')
                     if command[1] not in FIXTURES:
                         raise ValueError('unknown fixture')
                     data = FIXTURES[command[1]]
@@ -170,7 +180,7 @@ def main():
                     if input('Confirm one inference by typing ' + confirmation + ': ') == confirmation:
                         show({'fixture_id': command[1], **run_preview(backend, data)})
                 elif len(command) == 2 and command[0] == 'infer':
-                    if backend.profile != 'LOCAL':
+                    if backend is None or backend.profile != 'LOCAL':
                         raise ValueError('world events cannot be sent to a hosted backend')
                     row = inbox.db.execute('SELECT body FROM inbox WHERE id=?', (command[1],)).fetchone()
                     if row is None:
