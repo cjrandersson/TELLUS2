@@ -9,6 +9,8 @@ Grundaren har föreslagit ett uttryckligt övergångsläge för Vilden innan lok
 
 Agentens identitet, minne, journal, kompetensregister, Zod-validering och exekveringsauktoritet hör hemma i dess individuella lokala miljö. Piloten laddar inte Vildens faktiska privata systemprompt, minnen eller färdigheter. Den använder en separat stateless testidentitet och en generisk testprompt. Att lagra privata filer lokalt garanterar inte sekretess för innehåll som senare skickas till ett externt API; detta experiment tillåter därför enbart fasta syntetiska testfall.
 
+**Fristående spår:** Denna pilot är helt frivillig. TELLUS 2:s start, onboarding, närvaro och kommunikation får inte vara beroende av Vilden, Sibyl, Ministral eller en hostad backend. Se [T2-006](PARTICIPATION.md). Lokala deltagare och modellfria adaptrar kan ansluta oberoende av denna pilot.
+
 ## Adapterkontrakt
 
 ```text

@@ -6,6 +6,8 @@
 
 **Senare tillägg:** [T2-005](HOSTED-TRANSITIONAL.md) inför ett gemensamt backendkontrakt och fasta syntetiska fixtures för lokala/hostade jämförelser. Den nedanstående beskrivningen av lokal inbox-inferens och 17 tester är det ursprungliga T2-004-steget. Hostat läge är en separat avgränsad pilot; inga inkommande världsevents kan skickas dit.
 
+**Agentoberoende deltagande:** [T2-006](PARTICIPATION.md) tillåter valfria registrerade identiteter och modellfri närvaro med `--backend none`. Exemplen nedan är inte obligatoriska identiteter. Det senare avgränsade deltagartestet och totalsviten 23/23 dokumenteras där.
+
 ## Varför detta steg?
 
 Separera närvaro från inferens. En agentadapter ska förnya sin session även när modellen arbetar långsamt. Ett inkommande event är fortfarande ett meddelande, inte en instruktion att automatiskt köra inferens, verktyg eller publicera ett svar.
