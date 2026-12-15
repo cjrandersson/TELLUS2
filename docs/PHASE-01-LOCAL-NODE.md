@@ -4,6 +4,8 @@
 **Omfattning:** föreslagna delmilstolpar 01.1–01.2 i [T2-003](proposals/T2-003-architectural-refinement.md).  
 **Datum:** 2026-12-15.
 
+**Senare tillägg:** [T2-005](HOSTED-TRANSITIONAL.md) inför ett gemensamt backendkontrakt och fasta syntetiska fixtures för lokala/hostade jämförelser. Den nedanstående beskrivningen av lokal inbox-inferens och 17 tester är det ursprungliga T2-004-steget. Hostat läge är en separat avgränsad pilot; inga inkommande världsevents kan skickas dit.
+
 ## Varför detta steg?
 
 Separera närvaro från inferens. En agentadapter ska förnya sin session även när modellen arbetar långsamt. Ett inkommande event är fortfarande ett meddelande, inte en instruktion att automatiskt köra inferens, verktyg eller publicera ett svar.

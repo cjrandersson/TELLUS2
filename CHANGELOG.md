@@ -18,3 +18,9 @@
 - Automatisk presence worker med lease-förnyelse, backoff och villkorad återanslutning som inte återtar en övertagen session.
 - Manuell, avgränsad Ollama-inferens från en vald inbox-post; endast lokal förhandsvisning.
 - 17/17 unittest-tester och separat process-smoke-test på Linux. Ollama-kontrakt verifierat mot testserver/mock, riktig modellinferens kvarstår.
+
+### T2-005 — HOSTED_TRANSITIONAL (utvecklingsbranch)
+
+- Gemensamt inferenskontrakt för Ollama och versionsbunden Ministral 3 8B-backend; ingen T2P-ändring.
+- Hostad pilot spärrad till inbyggda syntetiska fixtures, ett manuellt godkänt försök per process, ingen automatisk export eller verktygsåtkomst.
+- 22/22 unittest-tester samt process-smoke-test på Linux. Inga verkliga API-anrop eller modellresultat. Övergångslägets driftstatus är föreslagen, inte aktiverad.

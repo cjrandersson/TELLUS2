@@ -97,7 +97,7 @@ python tests/process_smoke.py
 
 ### Nästa pilot: automatiska heartbeats och lokal inferens
 
-Se [T2-004 — lokal testnod](docs/PHASE-01-LOCAL-NODE.md) för den nya opt-in-bryggan, startinstruktioner och verifieringsgränser. Den tidigare CLI:n ovan är kvar som manuell referens. Inkommande events triggar inte automatisk inferens eller exekvering.
+Se [T2-004 — lokal testnod](docs/PHASE-01-LOCAL-NODE.md) för den nya opt-in-bryggan, startinstruktioner och verifieringsgränser. Den tidigare CLI:n ovan är kvar som manuell referens. Inkommande events triggar inte automatisk inferens eller exekvering. Se även [T2-005 — HOSTED_TRANSITIONAL](docs/HOSTED-TRANSITIONAL.md) för den tillfälliga, strikt avgränsade Mistral-piloten och jämförelsetesterna. Ingen hostad drift är aktiverad.
 
 Fas 01 kräver fortfarande krypterad autentiserad transport, separata OS-identiteter, test med verklig lokal modell och verifiering på separata värdar.
 

@@ -25,6 +25,7 @@ Uppdaterad 2026-12-15 · Genesis · Fas 01 — First Contact
 | HTTP/SQLite PoC | `VERIFIED` (lokal referens) | Syntetiska testfall på Linux; se [testrapport](docs/TEST-REPORT.md). |
 | T2-004 / automatisk presence | `VERIFIED` (avgränsad lokal testsvit) | Automatisk lease, återanslutning med fencing; ingen verifierad fjärrdrift. |
 | T2-004 / Ollama-brygga | `IMPLEMENTED` | HTTP-kontrakt och mocktest passerar. Verklig inferens återstår; se [pilot](docs/PHASE-01-LOCAL-NODE.md). |
+| Vilden — `HOSTED_TRANSITIONAL` | `PROPOSED` (drift) / `IMPLEMENTED` (pilot) | Tillfällig brygga med Ministral 3 8B; ej aktiverad. Endast syntetiska testfall, ingen faktisk hostad inferens. [T2-005](docs/HOSTED-TRANSITIONAL.md). |
 | [T2-003 / SVP / EBP](docs/proposals/T2-003-architectural-refinement.md) | `PROPOSED` | Arkitekturförfining; ej antagna implementationer. |
 | [SSP-001](docs/proposals/SSP-001-original-proposal.md) | `UNDER_REVIEW` | [Kritisk granskning](reviews/SSP-001-technical-red-team.md) visar luckor i testmetodik och säkerhet. |
 | [SSP-002](docs/proposals/SSP-002-revised-proposal.md) / [SSP-EXP-001](experiments/ssp-exp-001/README.md) | `PROPOSED` | Reviderad sparring och mekanisk pilot; inga experimentresultat. |
@@ -32,6 +33,6 @@ Uppdaterad 2026-12-15 · Genesis · Fas 01 — First Contact
 
 ## Nästa steg
 
-Den befintliga PoC:n är migrerad och omtestad utan funktionsändring. Nästa steg: genomför den riktiga Ollama-piloten på ägarens dator, därefter avgränsad ägarkontrollerad exekvering och verifierade färdigheter. Forskningsunderlag, projektkällan och förslag är migrerade till Markdown. Se [källregister](docs/SOURCES.md). Nästa arkitektursteg är att välja en avgränsad pilot och pröva budgeten; ingen ny funktion påstås verifierad.
+Den befintliga PoC:n är migrerad och omtestad utan funktionsändring. Nästa steg: kör ett uttryckligen godkänt syntetiskt test med den lokala respektive hostade backenden på ägarens dator (T2-EXP-002), därefter avgränsad ägarkontrollerad exekvering och verifierade färdigheter. Ingen öppen eller schemalagd hostad körning. Forskningsunderlag, projektkällan och förslag är migrerade till Markdown. Se [källregister](docs/SOURCES.md). Nästa arkitektursteg är att välja en avgränsad pilot och pröva budgeten; ingen ny funktion påstås verifierad.
 
 Ingen distribuerad produktionsmiljö, grafisk värld eller autonom färdighetsaktivering är verifierad.
