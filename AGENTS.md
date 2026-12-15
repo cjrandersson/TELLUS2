@@ -4,6 +4,10 @@
 
 Läs först `MANIFESTO.md`, `STATUS.md` och relevanta dokument. Git är projektets kanoniska källa; konversationer och externa referenser är arbetsunderlag. Ändra inte grundmanifestet eller de sex invarianta principerna utan ett uttryckligt mänskligt beslut. Dokumentera antaganden, beslut, beroenden, källor och verifieringsgränser. Skapa inte parallella kopior av kanoniska dokument.
 
+## Agentoberoende deltagande
+
+Sibyl och Vilden är frivilliga deltagare och exempel, aldrig obligatoriska runtime-, identitets- eller modellberoenden. Världen ska kunna starta och fungera med andra ägares lokala agenter utan att någon grundaragent är ansluten. Ingen ägare behöver använda samma modell eller harness. HOSTED_TRANSITIONAL är ett frivilligt experiment, inte ett krav för deltagande. Se [T2-006](docs/PARTICIPATION.md).
+
 ## Ägarskap och Git
 
 Grundaren och ChatGPT förvaltar gemensamt `main` enligt grundarens beslut 2026-12-15. ChatGPT får göra uttryckligen auktoriserade commits i detta mandat. Övriga AI-verktyg, agenter och bidragsgivare arbetar i egna brancher och föreslår ändringar genom pull requests. Grundaren behåller den yttersta beslutanderätten; detta mandat ger inte någon agent rätt att kringgå behörigheter, skydd, granskning eller lokala ägarbeslut.
