@@ -2,7 +2,7 @@ import argparse, hmac, json, os, sqlite3, time
 from contextlib import contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
-from wire import validate, canonical, now, is_id
+from wire import validate, canonical, now, is_id, is_uuid
 
 TTL=30
 class Fault(Exception):
@@ -23,24 +23,30 @@ class Store:
         try:
             with c: yield c
         finally: c.close()
-    def commit(self,agent,e):
+    def commit(self,agent,e,previous_session=None):
         try: validate(e)
         except (ValueError,TypeError,OverflowError) as err: raise Fault(400,str(err))
         if e['sender']!=agent or (e['recipient'] is not None and e['recipient'] not in self.agents): raise Fault(403,'sender or recipient forbidden')
-        body=canonical(e); t=e['type']; s=e['session_id']; p=e['payload']; stamp=self.clock()
+        body=canonical(e); t=e['type']; s=e['session_id']; p=e['payload']
+        if previous_session is not None and (t!='presence.connected' or not is_uuid(previous_session)): raise Fault(400,'invalid reconnect precondition')
         with self.db() as c:
             c.execute('BEGIN IMMEDIATE')
+            stamp=self.clock()
             old=c.execute('SELECT seq,body,recorded FROM events WHERE id=?',(e['event_id'],)).fetchone()
             if old:
                 if old[1]!=body: raise Fault(409,'event id conflict')
                 return dict(e,seq=old[0],recorded_at=old[2])
             current=c.execute('SELECT session,seen,active FROM presence WHERE agent=?',(agent,)).fetchone()
             if t=='presence.connected':
+                if previous_session is not None and (not current or current[0]!=previous_session or not current[2] or stamp-current[1]<TTL): raise Fault(409,'reconnect fence failed')
                 if c.execute('SELECT 1 FROM sessions WHERE agent=? AND session=?',(agent,s)).fetchone(): raise Fault(409,'new session UUID required')
                 c.execute('INSERT INTO sessions VALUES(?,?)',(agent,s))
                 c.execute('INSERT INTO presence VALUES(?,?,?,1) ON CONFLICT(agent) DO UPDATE SET session=excluded.session,seen=excluded.seen,active=1',(agent,s,stamp))
             else:
-                if not current or current[0]!=s or not current[2] or stamp-current[1]>=TTL: raise Fault(409,'stale session; reconnect')
+                if not current: raise Fault(409,'session unknown; reset required')
+                if current[0]!=s: raise Fault(409,'session superseded')
+                if not current[2]: raise Fault(409,'session disconnected')
+                if stamp-current[1]>=TTL: raise Fault(409,'lease expired; reconnect')
                 if t=='presence.heartbeat': c.execute('UPDATE presence SET seen=? WHERE agent=?',(stamp,agent))
                 elif t=='presence.disconnected': c.execute('UPDATE presence SET active=0 WHERE agent=?',(agent,))
                 elif t=='task.proposed':
@@ -84,7 +90,7 @@ class Handler(BaseHTTPRequestHandler):
             if post and u.path=='/events':
                 size=int(self.headers.get('Content-Length','0'))
                 if not 0<size<=16384: raise Fault(400,'invalid body size')
-                self.reply(200,st.commit(agent,json.loads(self.rfile.read(size))))
+                self.reply(200,st.commit(agent,json.loads(self.rfile.read(size)),self.headers.get('X-T2-Previous-Session')))
             elif not post and u.path=='/events':
                 after=int(parse_qs(u.query).get('after',['0'])[0]);
                 if after<0 or after>2**63-1: raise Fault(400,'invalid cursor')
