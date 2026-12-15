@@ -26,7 +26,6 @@ Uppdaterad 2026-12-15 · Genesis · Fas 01 — First Contact
 | [T2-003 / SVP / EBP](docs/proposals/T2-003-architectural-refinement.md) | `PROPOSED` | Arkitekturförfining; ej antagna implementationer. |
 | [SSP-001](docs/proposals/SSP-001-original-proposal.md) | `UNDER_REVIEW` | [Kritisk granskning](reviews/SSP-001-technical-red-team.md) visar luckor i testmetodik och säkerhet. |
 | [SSP-002](docs/proposals/SSP-002-revised-proposal.md) / [SSP-EXP-001](experiments/ssp-exp-001/README.md) | `PROPOSED` | Reviderad sparring och mekanisk pilot; inga experimentresultat. |
-
 | [Omvärldsanalys](research/agent-environments.md) | `UNDER_REVIEW` | Migrerad; externa referenser inte nyverifierade. |
 
 ## Nästa steg
