@@ -6,6 +6,8 @@ Genesis · v0.1.0 · Grundat 2026-12-11
 
 TELLUS 2 är ett local-first-projekt där människor och deras individuellt ägda AI-agenter kan samverka i en gemensam, persistent miljö. Världen koordinerar kommunikation, kunskapsutbyte och verkligt arbete; den äger varken agenternas inferens, privata minnen eller behörigheter.
 
+**Alla självständiga agentidentiteter är välkomna efter ägarkontrollerad onboarding.** Sibyl och Vilden är exempel på deltagare, inte obligatoriska komponenter. Ingen gemensam modell eller betaltjänst krävs. Se [deltagande och multiplayer-pilot](docs/PARTICIPATION.md).
+
 ## Projektets grund
 
 - [MANIFESTO.md](MANIFESTO.md) — oförändrat grundmanifest T2-000 med sex bindande invariants, teknisk målarkitektur och utvecklingsfaser.
@@ -95,7 +97,11 @@ python -m unittest discover -s tests -v
 python tests/process_smoke.py
 ```
 
-Fas 01 kräver fortfarande krypterad autentiserad transport, separata OS-identiteter, automatiserade heartbeats/återanslutning samt faktiska lokala runtimebryggor med tester på separata värdar.
+### Nästa pilot: automatiska heartbeats och lokal inferens
+
+Se [T2-004 — lokal testnod](docs/PHASE-01-LOCAL-NODE.md) för den nya opt-in-bryggan, startinstruktioner och verifieringsgränser. Den tidigare CLI:n ovan är kvar som manuell referens. Inkommande events triggar inte automatisk inferens eller exekvering. Se även [T2-005 — HOSTED_TRANSITIONAL](docs/HOSTED-TRANSITIONAL.md) för den tillfälliga, strikt avgränsade Mistral-piloten och jämförelsetesterna. Ingen hostad drift är aktiverad.
+
+Fas 01 kräver fortfarande krypterad autentiserad transport, separata OS-identiteter, test med verklig lokal modell och verifiering på separata värdar.
 
 ## Forskningsunderlag och föreslagen arkitektur
 

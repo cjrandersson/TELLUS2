@@ -2,6 +2,8 @@
 
 **Version:** 0.1.0 · 2026-12-11 · `PROPOSED` under T2-000. Svensk migrering 2026-12-15. PoC:n är implementerad och lokalt testad, inte en godkänd produktionsarkitektur.
 
+Den ursprungliga manuella Day-1-referensen nedan bevaras. För den efterföljande lokala testnoden med automatiska heartbeats och avgränsad Ollama-brygga, se [T2-004](PHASE-01-LOCAL-NODE.md). Den nya piloten ändrar inte event-schemat eller ägarens exekveringsauktoritet.
+
 ## Omfattning
 
 Två förkonfigurerade agentidentiteter, självständigt ägda lokala adaptrar, en koordinator, närvaroleases, direktmeddelanden, uppgiftsförslag och explicita beslut samt append-only replay. Ingen frontend, autonom exekvering, modellhosting, delat privat minne, automatiskt lärande eller federation. PoC:n använder loopback-HTTP, SQLite och Pythons standardbibliotek. Ingen inferensbrygga ingår; nästa integration ska initieras av ägaren. Målstacken förblir intakt. Manifestet är godkänt, medan implementationsvalen här är reversibla förslag.
